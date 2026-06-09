@@ -18,9 +18,18 @@ namespace CrudAdo.Controllers
         }
 
         // GET: /Animales  -> lista todos
-        public IActionResult Index()
+        public IActionResult Index(string especie = "")
         {
-            List<Animal> animales = _repositorio.ObtenerTodos();
+            List<Animal> animales = null;
+
+            if (especie != "") {
+                animales = _repositorio.ObtenerPorEspecie(especie);
+            } else {
+                animales = _repositorio.ObtenerTodos();
+            }
+
+            ViewData["Especie"] = especie;
+            ViewData["EspeciesDisponibles"] = _repositorio.ObtenerEspeciesDistintas();
             return View(animales);
         }
 
@@ -57,6 +66,12 @@ namespace CrudAdo.Controllers
             animal.Sexo = form.Sexo[0];
             animal.Reserva = form.Reserva;
             animal.Energia = form.Energia;
+
+            if (!animal.ValidacionesExtras)
+            {
+                ModelState.AddModelError("Especie", "La especie no es valida. Debe ser de la pelicula el Rey Leon 2.");
+                return View(form);
+            }
 
             _repositorio.Crear(animal);
 

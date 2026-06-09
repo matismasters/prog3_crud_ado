@@ -92,6 +92,29 @@ namespace CrudAdo.Repositories
             return animales;
         }
 
+        public List<Animal> ObtenerPorEspecie(string especie)
+        {
+            List<Animal> animales = new List<Animal>();
+
+            using (SqliteConnection conexion = new SqliteConnection(_connectionString))
+            {
+                conexion.Open();
+
+                string sql = $"SELECT id, especie, sexo, reserva, energia, fecha_alta FROM animales WHERE especie = '{especie}' ORDER BY id";
+
+                using (SqliteCommand comando = new SqliteCommand(sql, conexion))
+                using (SqliteDataReader reader = comando.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        animales.Add(MapearAnimal(reader));
+                    }
+                }
+            }
+
+            return animales;
+        }
+
         // LEER UNO POR ID.  El valor que viene de afuera viaja como parametro,
         // nunca concatenado al SQL: asi es imposible inyectar SQL.
         public Animal? ObtenerPorId(int id)
@@ -185,6 +208,26 @@ namespace CrudAdo.Repositories
                     comando.ExecuteNonQuery();
                 }
             }
+        }
+
+        // Seleccionamos todas las especies distintas
+        public List<string> ObtenerEspeciesDistintas()
+        {
+            List<string> especies = new List<string>();
+            using (SqliteConnection conexion = new SqliteConnection(_connectionString))
+            {
+                conexion.Open();
+                string sql = "SELECT DISTINCT especie FROM animales ORDER BY especie";
+                using (SqliteCommand comando = new SqliteCommand(sql, conexion))
+                using (SqliteDataReader reader = comando.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        especies.Add(reader.GetString(0));
+                    }
+                }
+            }   
+            return especies;
         }
 
         // El mapeo manual: convierte la fila actual del reader en un Animal,

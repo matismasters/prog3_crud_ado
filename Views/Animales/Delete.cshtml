@@ -12,13 +12,16 @@
     <dd class="col-sm-10">@Model.Especie</dd>
 
     <dt class="col-sm-2">Sexo</dt>
-    <dd class="col-sm-10">@Model.Sexo</dd>
+    <dd class="col-sm-10">@Model.SexoString</dd>
 
     <dt class="col-sm-2">Reserva</dt>
     <dd class="col-sm-10">@Model.Reserva</dd>
 
     <dt class="col-sm-2">Energia</dt>
     <dd class="col-sm-10">@Model.Energia</dd>
+
+    <dt class="col-sm-2">Fecha alta</dt>
+    <dd class="col-sm-10">@Model.FechaAltaString</dd>
 </dl>
 
 <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
